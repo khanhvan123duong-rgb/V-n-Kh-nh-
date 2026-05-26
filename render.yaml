@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: key-server
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    envVars:
+      - key: FLASK_ENV
+        value: production
+    disk:
+      name: keydata
+      mountPath: /var/data
+      sizeGB: 1
